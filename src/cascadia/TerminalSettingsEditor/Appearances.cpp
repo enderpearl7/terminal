@@ -788,9 +788,14 @@ namespace winrt::Microsoft::Terminal::Settings::Editor::implementation
         // Sync the added value into the user settings model.
         UpdateFontSetting(kvImpl);
 
+        
+        // Insert the item into the used list, keeping it sorted by the display text.
+        uint32_t insertedIndex = 0;
+
         // Insert the item into the used list, keeping it sorted by the display text.
         {
             const auto it = std::lower_bound(used.begin(), used.end(), kv, FontKeyValuePair::SortAscending);
+            insertedIndex = gsl::narrow<uint32_t>(it - used.begin());
             used.InsertAt(gsl::narrow<uint32_t>(it - used.begin()), kv);
         }
 
